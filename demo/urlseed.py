@@ -8,15 +8,15 @@ async def smart_blog_crawler():
 
     # Step 2: Configure discovery - let's find all blog posts
     config = SeedingConfig(
-        source="sitemap",           # Use the website's sitemap
-        pattern="*/spring-ai/reference/1.1/*",    # Only blog posts
+        source="sitemap+cc",           # Use the website's sitemap
+        pattern="*/zh/*",    # Only blog posts
         extract_head=True,          # Get page metadata
-        max_urls=100               # Limit for this example
+        max_urls=200               # Limit for this example
     )
 
     # Step 3: Discover URLs from the Python blog
     print("🔍 Discovering blog posts...")
-    urls = await seeder.urls("docs.spring.io", config)
+    urls = await seeder.urls("cloudwego.io", config)
     print(f"✅ Found {len(urls)} blog posts")
 
     for url in urls :
